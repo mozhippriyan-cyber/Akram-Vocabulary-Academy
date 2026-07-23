@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akram Visual Vocabulary — 6000 Words · 200 Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Baloo+Thambi+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #071560;
+  --navy2:  #0e2070;
+  --blue:   #1a3fa8;
+  --sky:    #0d7bd4;
+  --gold:   #F5A623;
+  --gold2:  #d48a12;
+  --red:    #D4220E;
+  --white:  #FFFFFF;
+  --bg:     #f0f4fc;
+  --border: #dde5f5;
+  --muted:  #6b7da8;
+  --text:   #0B1E3D;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TOP HEADER BAR ── */
+.top-bar {
+  background: var(--navy);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.top-bar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iso-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.brand-en {
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.brand-ta {
+  color: rgba(255,255,255,0.6);
+  font-family: 'Baloo Thambi 2', cursive;
+  font-size: 11px;
+  font-weight: 600;
+}
+.top-bar-langs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.lang-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.7);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.lang-pill.highlight {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(140deg, #071560 0%, #1a3fa8 50%, #0d7bd4 100%);
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow-1 {
+  position: absolute; top: -100px; right: -80px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-glow-2 {
+  position: absolute; bottom: -90px; left: -60px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(245,166,35,0.18);
+  border: 1px solid rgba(245,166,35,0.35);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 16px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Baloo Thambi 2', cursive;
+  color: var(--white);
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .big {
+  display: block;
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  line-height: 1;
+  background: linear-gradient(135deg, #FFD700 0%, #F5A623 50%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+.hero-subtitle {
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.hero-subtitle strong { color: var(--white); font-weight: 700; }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  padding: 12px 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 90px;
+  transition: background 0.2s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.16); }
+.stat-num {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.stat-lbl {
+  color: rgba(255,255,255,0.65);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-tagline {
+  display: inline-block;
+  color: rgba(255,255,255,0.55);
+  font-size: 12px;
+  font-style: italic;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 18px;
+}
+.hero-tagline strong { color: rgba(255,255,255,0.9); font-style: normal; }
+
+/* ── FEATURE TICKER ── */
+.feat-bar {
+  background: #050f45;
+  padding: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.feat-ticker {
+  display: flex;
+  gap: 0;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-left: 20px;
+}
+.feat-ticker::-webkit-scrollbar { display: none; }
+.feat-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  color: rgba(255,255,255,0.72);
+  font-size: 11.5px;
+  font-weight: 600;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.feat-item:last-child { border-right: none; }
+.feat-dot { color: var(--gold); font-size: 16px; line-height: 1; }
+
+/* ── CONTROLS ── */
+.controls-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(7,21,96,0.07);
+}
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-wrap:focus-within {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(13,123,212,0.1);
+}
+.search-icon { color: var(--muted); font-size: 14px; }
+.search-wrap input {
+  border: none; background: transparent;
+  padding: 9px 0; font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  outline: none; width: 100%;
+  color: var(--text);
+}
+.search-wrap input::placeholder { color: var(--muted); }
+
+.series-tabs {
+  display: flex;
+  gap: 5px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+}
+.s-tab {
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.s-tab.active { background: var(--navy); color: var(--white); box-shadow: 0 2px 8px rgba(7,21,96,0.25); }
+.s-tab:hover:not(.active) { color: var(--blue); }
+
+/* ── CATEGORY FILTERS ── */
+.filter-wrap {
+  display: flex;
+  gap: 6px;
+  padding: 8px 20px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-top: 1px solid #edf1fb;
+}
+.filter-wrap::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--sky); color: var(--sky); }
+.filter-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* ── SECTION HEADER ── */
+.section-hdr {
+  padding: 20px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.section-icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: white;
+}
+.count-badge {
+  background: #e8eeff;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+/* ── TOPIC GRID ── */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 4px 20px 40px;
+}
+
+.topic-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  cursor: default;
+}
+.topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(7,21,96,0.1);
+  border-color: #b8ccf7;
+}
+
+.card-color-bar {
+  height: 4px;
+  width: 100%;
+}
+
+.card-inner {
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-num {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 5px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.series-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.badge-s1 { background: #fff4e0; color: #c07808; }
+.badge-s2 { background: #fff0ef; color: #b91c1c; }
+
+.card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sky);
+  background: #eef6ff;
+  border-radius: 6px;
+  padding: 3px 9px;
+  width: fit-content;
+}
+.cat-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── NO RESULTS ── */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+.no-results-ico { font-size: 48px; margin-bottom: 14px; }
+.no-results p { font-size: 14px; font-weight: 500; }
+
+/* ── LANGUAGES SECTION ── */
+.langs-section {
+  background: linear-gradient(135deg, #071560 0%, #1a3fa8 100%);
+  padding: 40px 20px;
+  margin-bottom: 0;
+}
+.langs-section-title {
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.langs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.lang-card {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s;
+}
+.lang-card:hover { background: rgba(255,255,255,0.16); }
+.lang-num {
+  width: 24px; height: 24px;
+  background: rgba(245,166,35,0.25);
+  border: 1px solid rgba(245,166,35,0.4);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lang-name {
+  color: rgba(255,255,255,0.9);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #050e40;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 12px;
+  line-height: 2;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+footer strong { color: var(--gold); }
+footer .footer-tagline {
+  color: rgba(255,255,255,0.35);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero { padding: 2.5rem 1.25rem 2rem; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; padding: 4px 12px 32px; }
+  .controls-row { padding: 10px 12px; }
+  .filter-wrap { padding: 8px 12px; }
+  .section-hdr { padding: 16px 12px 8px; }
+  .top-bar-langs { display: none; }
+  .langs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 380px) {
+  .topic-grid { grid-template-columns: 1fr; }
+  .series-tabs { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER BAR -->
+<div class="top-bar">
+  <div class="top-bar-brand">
+    <div class="brand-name">
+      <span class="brand-en">Akram Global Languages Institute Pvt Ltd</span>
+      <span class="brand-ta">அக்ரம் உலக மொழிகள் பயிற்சி நிலையம்</span>
+    </div>
+    <span class="iso-badge">ISO 9001:2015</span>
+  </div>
+  <div class="top-bar-langs">
+    <span class="lang-pill highlight">Tamil Medium</span>
+    <span class="lang-pill">16 Languages</span>
+    <span class="lang-pill">Ages 3–60</span>
+    <button id="signOutBtn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.85);font-size:11px;font-weight:700;padding:4px 12px;border-radius:5px;cursor:pointer;font-family:inherit;">Sign Out</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      🇺🇸 American English · Tamil Medium
+    </div>
+    <h1 class="hero-title">
+      <span>Bringing up a Multilingual Child</span>
+      <span class="big">6000</span>
+      <span class="gold">Akram Visual Vocabulary</span>
+    </h1>
+    <p class="hero-subtitle">
+      by <strong>Dr. Mozhippriyan</strong> · Akram Global Languages Institute<br>
+      <strong>200 video lessons</strong> · IPA Pronunciation · Visual Learning · All Ages
+    </p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">6000</span>
+        <span class="stat-lbl">Words</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">200</span>
+        <span class="stat-lbl">Videos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">150</span>
+        <span class="stat-lbl">Vocabulary</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">50</span>
+        <span class="stat-lbl">Grammar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">16</span>
+        <span class="stat-lbl">Languages</span>
+      </div>
+    </div>
+    <p class="hero-tagline"><strong>You can learn a Word a Minute and Never Forget It</strong></p>
+  </div>
+</div>
+
+<!-- FEATURE BAR -->
+<div class="feat-bar">
+  <div class="feat-ticker">
+    <span class="feat-item"><span class="feat-dot">✦</span> Tamil + English Bilingual</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> Visual Learning Method</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> Native Speaker Audio</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> Correct IPA Symbols</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> ISO Transliteration</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> Kids & Adults</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> No Internet Needed</span>
+    <span class="feat-item"><span class="feat-dot">✦</span> Laptop & Smartphone</span>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls-wrap">
+  <div class="controls-row">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search topic, category or number…" oninput="filterTopics()" aria-label="Search topics">
+    </div>
+    <div class="series-tabs">
+      <button class="s-tab active" onclick="setSeries('all',this)">All 200</button>
+      <button class="s-tab" onclick="setSeries('s1',this)">Vocabulary (150)</button>
+      <button class="s-tab" onclick="setSeries('s2',this)">Grammar (50)</button>
+    </div>
+  </div>
+  <div class="filter-wrap" id="filterWrap"></div>
+</div>
+
+<!-- SECTION HEADER -->
+<div class="section-hdr">
+  <div class="section-title">
+    <div class="section-icon">📚</div>
+    Topic Lessons
+  </div>
+  <span class="count-badge" id="countBadge">200 topics</span>
+</div>
+
+<!-- TOPIC GRID -->
+<div class="topic-grid" id="topicGrid"></div>
+
+<!-- LANGUAGES SECTION -->
+<div class="langs-section">
+  <p class="langs-section-title">Available in 16 Languages</p>
+  <div class="langs-grid" id="langsGrid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Akram Visual Vocabulary</strong> · Dr. Mozhippriyan · Akram Global Languages Institute Pvt Ltd<br>
+  தமிழ் வழியாக 6000 American English வார்த்தைகளை கற்க · 200 வீடியோக்கள் · Ages 3–60<br>
+  <span class="footer-tagline">சரியான IPA மற்றும் ISO ஒலிபெயர்ப்புடன் · மொழி பேசுபவரின் தெளிவான உச்சரிப்புடன்</span>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBUzO90MhDWaRn_3kkWB1aJOYai7aeKE-8",
+  authDomain: "vocabulary-academy.firebaseapp.com",
+  projectId: "vocabulary-academy",
+  storageBucket: "vocabulary-academy.firebasestorage.app",
+  messagingSenderId: "507242998830",
+  appId: "1:507242998830:web:53820d4213de0ea54943bf"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, user => {
+  if (!user) { window.location.href = 'login.html'; }
+});
+
+document.getElementById('signOutBtn').addEventListener('click', async () => {
+  await signOut(auth);
+  window.location.href = 'login.html';
+});
+
+// ── Data ──
+const s1 = [
+  {n:1,title:'Cardinal Numerals',cat:'Numbers'},
+  {n:2,title:'Ordinal Numerals',cat:'Numbers'},
+  {n:3,title:'Colors',cat:'Colors'},
+  {n:4,title:'Calendar',cat:'Time & Measurement'},
+  {n:5,title:'Time',cat:'Time & Measurement'},
+  {n:6,title:'Sizes and Shapes',cat:'Time & Measurement'},
+  {n:7,title:'Units of Measurement',cat:'Time & Measurement'},
+  {n:8,title:'Fruits',cat:'Food & Drinks'},
+  {n:9,title:'Vegetables',cat:'Food & Drinks'},
+  {n:10,title:'Meat',cat:'Food & Drinks'},
+  {n:11,title:'Fish and Seafood',cat:'Food & Drinks'},
+  {n:12,title:'Dairy Products',cat:'Food & Drinks'},
+  {n:13,title:'Breads',cat:'Food & Drinks'},
+  {n:14,title:'Grains, Nuts and Seeds',cat:'Food & Drinks'},
+  {n:15,title:'Condiments',cat:'Food & Drinks'},
+  {n:16,title:'Sweets',cat:'Food & Drinks'},
+  {n:17,title:'Meals',cat:'Food & Drinks'},
+  {n:18,title:'Dishes',cat:'Food & Drinks'},
+  {n:19,title:'Describing Food',cat:'Food & Drinks'},
+  {n:20,title:'Non-Alcoholic Drinks',cat:'Food & Drinks'},
+  {n:21,title:'Domestic Animals',cat:'Animals'},
+  {n:22,title:'Domestic Birds',cat:'Animals'},
+  {n:23,title:'Wild Animals',cat:'Animals'},
+  {n:24,title:'Wild Birds',cat:'Animals'},
+  {n:25,title:'Fish',cat:'Animals'},
+  {n:26,title:'Amphibians and Reptiles',cat:'Animals'},
+  {n:27,title:'Aquatic Animals',cat:'Animals'},
+  {n:28,title:'Insects and Arachnids',cat:'Animals'},
+  {n:29,title:'Baby Animals',cat:'Animals'},
+  {n:30,title:'Parts of Animals',cat:'Animals'},
+  {n:31,title:'Animal Groups',cat:'Animals'},
+  {n:32,title:'Animal Sounds',cat:'Animals'},
+  {n:33,title:'Family',cat:'People & Society'},
+  {n:34,title:'Love and Friendship',cat:'People & Society'},
+  {n:35,title:'People',cat:'People & Society'},
+  {n:36,title:'Identity',cat:'People & Society'},
+  {n:37,title:'Age and Life Events',cat:'People & Society'},
+  {n:38,title:'Head and Face',cat:'Human Body'},
+  {n:39,title:'Body Parts',cat:'Human Body'},
+  {n:40,title:'Internal Organs',cat:'Human Body'},
+  {n:41,title:'Skeleton and Muscles',cat:'Human Body'},
+  {n:42,title:'Health Problems',cat:'Health & Medicine'},
+  {n:43,title:'Symptoms',cat:'Health & Medicine'},
+  {n:44,title:'Injuries',cat:'Health & Medicine'},
+  {n:45,title:'Treatment',cat:'Health & Medicine'},
+  {n:46,title:'Specialists',cat:'Health & Medicine'},
+  {n:47,title:'Pharmacy',cat:'Health & Medicine'},
+  {n:48,title:'Dentists',cat:'Health & Medicine'},
+  {n:49,title:'Optometrists',cat:'Health & Medicine'},
+  {n:50,title:'School',cat:'Education & Science'},
+  {n:51,title:'University',cat:'Education & Science'},
+  {n:52,title:'Mathematics',cat:'Education & Science'},
+  {n:53,title:'Physics',cat:'Education & Science'},
+  {n:54,title:'Astronomy',cat:'Education & Science'},
+  {n:55,title:'Chemistry',cat:'Education & Science'},
+  {n:56,title:'Biology',cat:'Education & Science'},
+  {n:57,title:'Geography',cat:'Education & Science'},
+  {n:58,title:'Linguistics',cat:'Education & Science'},
+  {n:59,title:'Scientists',cat:'Education & Science'},
+  {n:60,title:'Jobs Part 1',cat:'Work & Business'},
+  {n:61,title:'Jobs Part 2',cat:'Work & Business'},
+  {n:62,title:'Workplace',cat:'Work & Business'},
+  {n:63,title:'Business',cat:'Work & Business'},
+  {n:64,title:'Banks',cat:'Work & Business'},
+  {n:65,title:'Winter Sports',cat:'Sports'},
+  {n:66,title:'Summer Sports',cat:'Sports'},
+  {n:67,title:'Gym',cat:'Sports'},
+  {n:68,title:'Sports Equipment',cat:'Sports'},
+  {n:69,title:'About Sports',cat:'Sports'},
+  {n:70,title:'Sportsmen',cat:'Sports'},
+  {n:71,title:'Clothes',cat:'Fashion & Style'},
+  {n:72,title:'Footwear',cat:'Fashion & Style'},
+  {n:73,title:'Accessories',cat:'Fashion & Style'},
+  {n:74,title:'Beauty Shop',cat:'Fashion & Style'},
+  {n:75,title:'Tailor',cat:'Fashion & Style'},
+  {n:76,title:'Types of Houses',cat:'Home & Living'},
+  {n:77,title:'Rooms',cat:'Home & Living'},
+  {n:78,title:'Furniture',cat:'Home & Living'},
+  {n:79,title:'Home Decor',cat:'Home & Living'},
+  {n:80,title:'Parts of The House',cat:'Home & Living'},
+  {n:81,title:'Describing A House',cat:'Home & Living'},
+  {n:82,title:'Real Estate Office',cat:'Home & Living'},
+  {n:83,title:'Types of Stores',cat:'Shopping'},
+  {n:84,title:'Appliance Store',cat:'Shopping'},
+  {n:85,title:'Kitchenware',cat:'Shopping'},
+  {n:86,title:'Household Products',cat:'Shopping'},
+  {n:87,title:'Stationery',cat:'Shopping'},
+  {n:88,title:'Bookstore',cat:'Shopping'},
+  {n:89,title:'Kids Store',cat:'Shopping'},
+  {n:90,title:'Cosmetics',cat:'Shopping'},
+  {n:91,title:'Bath Products',cat:'Shopping'},
+  {n:92,title:'Hardware Store',cat:'Shopping'},
+  {n:93,title:'In-Store Shopping',cat:'Shopping'},
+  {n:94,title:'Online Shopping',cat:'Shopping'},
+  {n:95,title:'TV and Radio',cat:'Technology & Media'},
+  {n:96,title:'Computers',cat:'Technology & Media'},
+  {n:97,title:'Internet',cat:'Technology & Media'},
+  {n:98,title:'Phones',cat:'Technology & Media'},
+  {n:99,title:'Journalism',cat:'Technology & Media'},
+  {n:100,title:'Mail',cat:'Technology & Media'},
+  {n:101,title:'Trees',cat:'Nature & Plants'},
+  {n:102,title:'Fruit Trees',cat:'Nature & Plants'},
+  {n:103,title:'Shrubs',cat:'Nature & Plants'},
+  {n:104,title:'Flowers',cat:'Nature & Plants'},
+  {n:105,title:'Other Plants',cat:'Nature & Plants'},
+  {n:106,title:'About Plants',cat:'Nature & Plants'},
+  {n:107,title:'Agriculture',cat:'Nature & Plants'},
+  {n:108,title:'Hotel',cat:'Travel & Leisure'},
+  {n:109,title:'Restaurant and Bar',cat:'Travel & Leisure'},
+  {n:110,title:'Tourist Attractions',cat:'Travel & Leisure'},
+  {n:111,title:'Buildings',cat:'Travel & Leisure'},
+  {n:112,title:'Streets',cat:'Travel & Leisure'},
+  {n:113,title:'Regions',cat:'Travel & Leisure'},
+  {n:114,title:'Literature',cat:'Arts & Culture'},
+  {n:115,title:'Books',cat:'Arts & Culture'},
+  {n:116,title:'Music',cat:'Arts & Culture'},
+  {n:117,title:'Musical Instruments',cat:'Arts & Culture'},
+  {n:118,title:'Plastic Arts',cat:'Arts & Culture'},
+  {n:119,title:'Photography',cat:'Arts & Culture'},
+  {n:120,title:'Myths and Legends',cat:'Arts & Culture'},
+  {n:121,title:'Supernatural',cat:'Arts & Culture'},
+  {n:122,title:'Cinema',cat:'Arts & Culture'},
+  {n:123,title:'Theater',cat:'Arts & Culture'},
+  {n:124,title:'Hobbies',cat:'Hobbies & Games'},
+  {n:125,title:'Traveling',cat:'Hobbies & Games'},
+  {n:126,title:'At The Beach',cat:'Hobbies & Games'},
+  {n:127,title:'Camping',cat:'Hobbies & Games'},
+  {n:128,title:'Fishing',cat:'Hobbies & Games'},
+  {n:129,title:'Games',cat:'Hobbies & Games'},
+  {n:130,title:'Playground',cat:'Hobbies & Games'},
+  {n:131,title:'Road Transportation',cat:'Transport'},
+  {n:132,title:'Rail Transportation',cat:'Transport'},
+  {n:133,title:'Air Transportation',cat:'Transport'},
+  {n:134,title:'Water Transportation',cat:'Transport'},
+  {n:135,title:'Roads',cat:'Transport'},
+  {n:136,title:'Car Parts',cat:'Transport'},
+  {n:137,title:'Police',cat:'Law & Society'},
+  {n:138,title:'Crimes',cat:'Law & Society'},
+  {n:139,title:'Culprits',cat:'Law & Society'},
+  {n:140,title:'Law and Justice',cat:'Law & Society'},
+  {n:141,title:'Army and War',cat:'Law & Society'},
+  {n:142,title:'Weapons',cat:'Law & Society'},
+  {n:143,title:'Poverty and Charity',cat:'Law & Society'},
+  {n:144,title:'Weather',cat:'Environment'},
+  {n:145,title:'Natural Phenomena',cat:'Environment'},
+  {n:146,title:'Landscape',cat:'Environment'},
+  {n:147,title:'Water Bodies',cat:'Environment'},
+  {n:148,title:'Pollution',cat:'Environment'},
+  {n:149,title:'Rocks and Gemstones',cat:'Environment'},
+  {n:150,title:'Minerals and Metals',cat:'Environment'},
+];
+
+const s2 = [
+  {n:1,title:'Pronouns',cat:'Pronouns'},
+  {n:2,title:'Objective Pronouns',cat:'Pronouns'},
+  {n:3,title:'Possessive Pronouns',cat:'Pronouns'},
+  {n:4,title:'Reflexive Pronouns',cat:'Pronouns'},
+  {n:5,title:'Relative Pronouns',cat:'Pronouns'},
+  {n:6,title:'Prepositions',cat:'Grammar Essentials'},
+  {n:7,title:'Conjunctions',cat:'Grammar Essentials'},
+  {n:8,title:'Expressing Quantity',cat:'Grammar Essentials'},
+  {n:9,title:'Punctuations',cat:'Grammar Essentials'},
+  {n:10,title:'Nouns: Communication',cat:'Nouns'},
+  {n:11,title:'Nouns: Consciousness',cat:'Nouns'},
+  {n:12,title:'Nouns: Concrete Nouns',cat:'Nouns'},
+  {n:13,title:'Nouns: Abstract Nouns Part 1',cat:'Nouns'},
+  {n:14,title:'Nouns: Abstract Nouns Part 2',cat:'Nouns'},
+  {n:15,title:'Adjectives: Describing Objects',cat:'Adjectives'},
+  {n:16,title:'Adjectives: About People',cat:'Adjectives'},
+  {n:17,title:'Adjectives: Describing Art',cat:'Adjectives'},
+  {n:18,title:'Adjectives: Descriptions Part 1',cat:'Adjectives'},
+  {n:19,title:'Adjectives: Descriptions Part 2',cat:'Adjectives'},
+  {n:20,title:'Adjectives: Descriptions Part 3',cat:'Adjectives'},
+  {n:21,title:'Adjectives: Pairs Part 1',cat:'Adjectives'},
+  {n:22,title:'Adjectives: Pairs Part 2',cat:'Adjectives'},
+  {n:23,title:'Adverbs: Time and Frequency',cat:'Adverbs'},
+  {n:24,title:'Adverbs: Place',cat:'Adverbs'},
+  {n:25,title:'Adverbs: Manner Part 1',cat:'Adverbs'},
+  {n:26,title:'Adverbs: Manner Part 2',cat:'Adverbs'},
+  {n:27,title:'Adverbs: Manner Part 3',cat:'Adverbs'},
+  {n:28,title:'Adverbs: Degree',cat:'Adverbs'},
+  {n:29,title:'Adverbs: Interrogative and Linking Words',cat:'Adverbs'},
+  {n:30,title:'Verbs: Actions Part 1',cat:'Verbs'},
+  {n:31,title:'Verbs: Actions Part 2',cat:'Verbs'},
+  {n:32,title:'Verbs: Actions Part 3',cat:'Verbs'},
+  {n:33,title:'Verbs: Cooking',cat:'Verbs'},
+  {n:34,title:'Verbs: Management',cat:'Verbs'},
+  {n:35,title:'Verbs: Communications',cat:'Verbs'},
+  {n:36,title:'Verbs: Education and Research',cat:'Verbs'},
+  {n:37,title:'Verbs: Interpersonal Skills',cat:'Verbs'},
+  {n:38,title:'Verbs: Efficiency',cat:'Verbs'},
+  {n:39,title:'Verbs: Skills',cat:'Verbs'},
+  {n:40,title:'Verbs: Stative Verbs',cat:'Verbs'},
+  {n:41,title:'Verbs: Expressing Feelings',cat:'Verbs'},
+  {n:42,title:'Describing Noun Characteristics Part 1',cat:'Describing Nouns'},
+  {n:43,title:'Describing Noun Characteristics Part 2',cat:'Describing Nouns'},
+  {n:44,title:'Describing Noun Characteristics Part 3',cat:'Describing Nouns'},
+  {n:45,title:'Describing Noun: Physical Characteristics',cat:'Describing Nouns'},
+  {n:46,title:'Describing Noun: Physical States',cat:'Describing Nouns'},
+  {n:47,title:'Describing Noun: Emotional States',cat:'Describing Nouns'},
+  {n:48,title:'Describing Noun: Feelings',cat:'Describing Nouns'},
+  {n:49,title:'Describing Noun: People Opinions',cat:'Describing Nouns'},
+  {n:50,title:'Describing Noun: Values and Vices',cat:'Describing Nouns'},
+];
+
+const languages = [
+  {n:'01',name:'US English'},{n:'02',name:'UK English'},{n:'03',name:'Spanish'},
+  {n:'04',name:'German'},{n:'05',name:'Hindi'},{n:'06',name:'Arabic'},
+  {n:'07',name:'French'},{n:'08',name:'Korean'},{n:'09',name:'Chinese'},
+  {n:'10',name:'Tamil'},{n:'11',name:'Russian'},{n:'12',name:'Portuguese'},
+  {n:'13',name:'Japanese'},{n:'14',name:'Italian'},{n:'15',name:'Hebrew'},
+  {n:'16',name:'Dutch'},
+];
+
+// Category color accents
+const catColors = {
+  'Numbers':'#6366f1','Colors':'#ec4899','Time & Measurement':'#8b5cf6',
+  'Food & Drinks':'#f59e0b','Animals':'#10b981','People & Society':'#3b82f6',
+  'Human Body':'#ef4444','Health & Medicine':'#14b8a6','Education & Science':'#6366f1',
+  'Work & Business':'#0ea5e9','Sports':'#f97316','Fashion & Style':'#a855f7',
+  'Home & Living':'#22c55e','Shopping':'#eab308','Technology & Media':'#06b6d4',
+  'Nature & Plants':'#84cc16','Travel & Leisure':'#3b82f6','Arts & Culture':'#ec4899',
+  'Hobbies & Games':'#f59e0b','Transport':'#64748b','Law & Society':'#dc2626',
+  'Environment':'#10b981','Pronouns':'#8b5cf6','Grammar Essentials':'#6366f1',
+  'Nouns':'#0ea5e9','Adjectives':'#f97316','Adverbs':'#14b8a6',
+  'Verbs':'#ef4444','Describing Nouns':'#a855f7',
+};
+
+const s1Cats = [...new Set(s1.map(v => v.cat))];
+const s2Cats = [...new Set(s2.map(v => v.cat))];
+
+let activeSeries = 'all';
+let activeCat = 'All';
+
+// Populate languages grid
+document.getElementById('langsGrid').innerHTML = languages.map(l =>
+  `<div class="lang-card">
+    <span class="lang-num">${l.n}</span>
+    <span class="lang-name">${l.name}</span>
+  </div>`
+).join('');
+
+function buildFilters() {
+  const wrap = document.getElementById('filterWrap');
+  if (activeSeries === 'all') {
+    wrap.innerHTML = '<button class="filter-btn active" onclick="setCat(\'All\',this)">All Topics</button>';
+    return;
+  }
+  const list = activeSeries === 's1' ? s1Cats : s2Cats;
+  wrap.innerHTML = '<button class="filter-btn active" onclick="setCat(\'All\',this)">All</button>' +
+    list.map(c => `<button class="filter-btn" onclick="setCat('${c.replace(/'/g,"\\'")}',this)">${c}</button>`).join('');
+  activeCat = 'All';
+}
+
+function setCat(c, btn) {
+  activeCat = c;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterTopics();
+}
+
+function setSeries(s, btn) {
+  activeSeries = s;
+  activeCat = 'All';
+  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildFilters();
+  filterTopics();
+}
+
+function filterTopics() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let pool = [];
+  if (activeSeries === 'all' || activeSeries === 's1') s1.forEach(v => pool.push({...v, series:'s1', label:'Vocabulary'}));
+  if (activeSeries === 'all' || activeSeries === 's2') s2.forEach(v => pool.push({...v, series:'s2', label:'Grammar'}));
+  const filtered = pool.filter(v => {
+    const mc = activeCat === 'All' || v.cat === activeCat;
+    const mq = !q || v.title.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q) || String(v.n).includes(q);
+    return mc && mq;
+  });
+  renderGrid(filtered);
+  document.getElementById('countBadge').textContent = filtered.length + ' topic' + (filtered.length !== 1 ? 's' : '');
+}
+
+function renderGrid(items) {
+  const grid = document.getElementById('topicGrid');
+  if (!items.length) {
+    grid.innerHTML = `<div class="no-results"><div class="no-results-ico">🔍</div><p>No topics found. Try a different search or filter.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(v => {
+    const color = catColors[v.cat] || '#3b82f6';
+    const badgeCls = v.series === 's1' ? 'badge-s1' : 'badge-s2';
+    return `
+      <div class="topic-card">
+        <div class="card-color-bar" style="background:${color}"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-num">#${String(v.n).padStart(3,'0')}</span>
+            <span class="series-badge ${badgeCls}">${v.label}</span>
+          </div>
+          <div class="card-title">${v.title}</div>
+          <div class="card-cat">
+            <span class="cat-dot" style="background:${color}"></span>
+            ${v.cat}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+buildFilters();
+filterTopics();
+</script>
+</body>
+</html>

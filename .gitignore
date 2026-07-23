@@ -1,0 +1,10 @@
+terminals/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.firebase/
+firebase-debug.log
+.firebaserc
+node_modules/

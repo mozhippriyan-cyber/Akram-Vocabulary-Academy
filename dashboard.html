@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Users | Akram Vocabulary Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #071560;
+  --bg: #f0f4fc;
+  --border: #dde5f5;
+  --muted: #6b7da8;
+  --text: #0B1E3D;
+  --white: #fff;
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 1.25rem 1.5rem;
+}
+header h1 { font-size: 1.25rem; font-weight: 700; }
+header p { font-size: 0.875rem; opacity: 0.75; margin-top: 0.25rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.status {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.status.loading { background: #e8eef9; color: var(--muted); }
+.status.error { background: #fde8e8; color: #b42318; }
+.table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { padding: 0.875rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+th {
+  background: #f7f9fd;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+tr:last-child td { border-bottom: none; }
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge.pending { background: #fff4e5; color: #b54708; }
+.badge.approved { background: #e8f8ef; color: #027a48; }
+.uid { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
+.empty { padding: 2rem; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Registered Users</h1>
+  <p>Latest registrations first</p>
+</header>
+
+<main>
+  <div id="status" class="status loading">Loading users…</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>UID</th>
+          <th>Language</th>
+          <th>Status</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody id="userRows">
+        <tr><td colspan="7" class="empty">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script type="module">
+import { fetchUsersLatestFirst, formatFirestoreDate } from "./firebase-config.js";
+
+const statusEl = document.getElementById("status");
+const tbody = document.getElementById("userRows");
+
+function setStatus(type, message) {
+  statusEl.className = `status ${type}`;
+  statusEl.textContent = message;
+}
+
+function renderUsers(users) {
+  if (!users.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">No users found.</td></tr>';
+    setStatus("loading", "No users in the collection yet.");
+    return;
+  }
+
+  tbody.innerHTML = users.map((user, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHtml(user.name)}</td>
+      <td>${escapeHtml(user.email)}</td>
+      <td class="uid">${escapeHtml(user.uid)}</td>
+      <td>${escapeHtml(user.language)}</td>
+      <td><span class="badge ${user.status === "approved" ? "approved" : "pending"}">${escapeHtml(user.status)}</span></td>
+      <td>${formatFirestoreDate(user.createdAt)}</td>
+    </tr>
+  `).join("");
+
+  setStatus("loading", `${users.length} user${users.length === 1 ? "" : "s"} loaded (newest first).`);
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function loadUsers() {
+  try {
+    const users = await fetchUsersLatestFirst();
+    renderUsers(users);
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Failed to load users.</td></tr>';
+    setStatus("error", err.message || "Failed to load users. Check console and Firestore rules/index.");
+  }
+}
+
+loadUsers();
+</script>
+</body>
+</html>
