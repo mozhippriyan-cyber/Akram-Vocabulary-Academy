@@ -227,7 +227,6 @@ btn.addEventListener('click', async () => {
       return;
     }
     const userData = userDoc.data();
-    const language = userData.language || '';
     const status = userData.status || 'pending';
 
     if (status !== 'approved') {
@@ -237,7 +236,6 @@ btn.addEventListener('click', async () => {
       return;
     }
 
-    // Redirect based on language
     const dashboardMap = {
       'American English': 'dashboard_american_english.html',
       'UK English':       'dashboard_uk_english.html',
@@ -256,8 +254,19 @@ btn.addEventListener('click', async () => {
       'Hebrew':           'dashboard_hebrew.html',
       'Dutch':            'dashboard_dutch.html',
     };
-    const destination = dashboardMap[language] || 'dashboard_american_english.html';
-    window.location = destination;
+    const rawLanguages = Array.isArray(userData.languages) && userData.languages.length
+      ? userData.languages
+      : [userData.language || ''];
+    const approved = [];
+    for (const item of rawLanguages) {
+      const parts = dashboardMap[item] ? [item] : String(item).split(',');
+      for (const part of parts) {
+        const name = part.trim();
+        if (dashboardMap[name] && !approved.includes(name)) approved.push(name);
+      }
+    }
+    const preferred = approved.includes('American English') ? 'American English' : approved[0];
+    window.location = dashboardMap[preferred] || 'dashboard_american_english.html';
   } catch (e) {
     resetButton();
     const msgs = {
